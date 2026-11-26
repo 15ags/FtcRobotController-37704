@@ -10,23 +10,23 @@ import dev.nextftc.units.rotationsPerSecond
 @Configurable
 class Outtake: Mechanism {
     companion object {
-        @JvmField var kPShooter = 0.01
-        @JvmField var kPFlowerShooter = 0.05
+        @JvmField var kPShooter = 0.00
+        @JvmField var kPFlowerShooter = 0.00
         @JvmField var kIShooter = 0.0
         @JvmField var kIFlowerShooter = 0.0
         @JvmField var kDShooter = 0.0
         @JvmField var kDFlowerShooter = 0.0
-        @JvmField var kSShooter = 0.1
-        @JvmField var kSFlowerShooter = 0.1
-        @JvmField var kVShooter = 0.0097
-        @JvmField var kVFlowerShooter = 0.014
+        @JvmField var kSShooter = 0.0
+        @JvmField var kSFlowerShooter = 0.0
+        @JvmField var kVShooter = 0.00
+        @JvmField var kVFlowerShooter = 0.0
         @JvmField var kAShooter = 0.0
         @JvmField var kAFlowerShooter = 0.0
         @JvmField var targetRps = 0.0
-        @JvmField var targetShootRps = 47.0
+        @JvmField var targetShootRps = 0.0
 
         @JvmField var targetFlowerRps = 0.0
-        @JvmField var targetFloatRps = 10.0
+        @JvmField var targetFloatRps = 0.0
     }
     val mainMotor = NextMotor("out", anglePerCount = (2.0 * Math.PI / (28.0)).radians).apply { direction = NextMotor.Direction.REVERSE }
 
@@ -46,7 +46,7 @@ class Outtake: Mechanism {
 
     fun shoot() = infinite {
         isShootingFlower = false
-        targetRps = targetShootRps
+        targetRps = targetFlowerRps
         mainMotor.setVelocitySetpoint(targetRps.rotationsPerSecond)
         mainMotor.update()
     }
