@@ -6,7 +6,7 @@ import dev.nextftc.robot.opmode.NextTeleop
 import dev.nextftc.robot.triggers.CommandGamepad
 import org.firstinspires.ftc.teamcode.kotlin.Robot
 
-@NextTeleop(name = "Shooter Tuner")
+@NextTeleop(name = "teleop")
 class OuttakeTuner(val robot: Robot) : NextOpMode(robot) {
     private val panelsTelemetry = PanelsTelemetry.telemetry
     private val gp1 = CommandGamepad(gamepad1)
