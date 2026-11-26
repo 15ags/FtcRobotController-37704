@@ -32,10 +32,6 @@ class Outtake: Mechanism {
 
     var isShootingFlower = false
 
-    init {
-        mainMotor.direction = NextMotor.Direction.REVERSE
-    }
-
     override fun periodic() {
         if (isShootingFlower) {
             setFLowerConstants()
@@ -95,7 +91,6 @@ class Outtake: Mechanism {
             kA = kAShooter
             kV = kVShooter
         }
-        mainMotor.direction = NextMotor.Direction.FORWARD
     }
     fun setFLowerConstants() {
         mainMotor.velocityConstants.apply {
@@ -106,6 +101,5 @@ class Outtake: Mechanism {
             kA = kAFlowerShooter
             kV = kVFlowerShooter
         }
-        mainMotor.direction = NextMotor.Direction.FORWARD
     }
 }
