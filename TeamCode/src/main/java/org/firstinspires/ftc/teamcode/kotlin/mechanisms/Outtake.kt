@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.kotlin.mechanisms
 
 import com.bylazar.configurables.annotations.Configurable
+import com.qualcomm.robotcore.hardware.Gamepad
 import dev.nextftc.hardware.actuators.NextMotor
+import dev.nextftc.hardware.actuators.NextServo
 import dev.nextftc.robot.Mechanism
 import dev.nextftc.units.RotationsPerSecond
 import dev.nextftc.units.radians
@@ -23,12 +25,16 @@ class Outtake: Mechanism {
         @JvmField var kAShooter = 0.0
         @JvmField var kAFlowerShooter = 0.0
         @JvmField var targetRps = 0.0
-        @JvmField var targetShootRps = 47.0
+        @JvmField var targetShootRps = 55.0
 
         @JvmField var targetFlowerRps = 0.0
         @JvmField var targetFloatRps = 10.0
+
+        @JvmField var hoodAngle = 0.00
     }
-    val mainMotor = NextMotor("out", anglePerCount = (2.0 * Math.PI / (28.0)).radians).apply { direction = NextMotor.Direction.REVERSE }
+    private val mainMotor = NextMotor("out", anglePerCount = (2.0 * Math.PI / (28.0)).radians).apply { direction = NextMotor.Direction.REVERSE }
+
+    private val hoodServo = NextServo("hood")
 
     var isShootingFlower = false
 
@@ -51,6 +57,15 @@ class Outtake: Mechanism {
         mainMotor.update()
     }
 
+    fun setHood(gamepad: Gamepad) = infinite {
+        if (gamepad.dpad_up) {
+            hoodAngle += 0.1
+        } else if (gamepad.dpad_down) {
+            hoodAngle -= 0.1
+        }
+        hoodServo.position = hoodAngle
+    }
+
     fun shootFlower() = infinite {
         isShootingFlower = true
         targetRps = targetFlowerRps
@@ -64,15 +79,13 @@ class Outtake: Mechanism {
         mainMotor.update()
     }
 
-    fun stop() = infinite {
-        stopMotor()
-    }
 
-    fun stopMotor() {
-        targetRps = 0.0
-        mainMotor.throttle = 0.0
+    fun stopMotor() = instant {
+        targetRps = 0.00
+        mainMotor.setVelocitySetpoint(targetRps.rotationsPerSecond)
         mainMotor.update()
     }
+
 
     fun runMaxOpen() = infinite {
         mainMotor.throttle = 1.0

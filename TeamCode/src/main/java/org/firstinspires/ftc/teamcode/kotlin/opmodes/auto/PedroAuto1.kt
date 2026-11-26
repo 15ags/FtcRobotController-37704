@@ -34,7 +34,7 @@ class PedroAuto1(val robot: Robot) : NextOpMode(robot) {
 
     fun path2(): Path = curve(path1, point2Control1, point2).linear(path1, point2)
 
-    fun path3(): Path = line(point2, point3).linear(point3, point2)
+    fun path3(): Path = line(point2, point3).linear(point2, point3)
 
     override fun start() {
         robot.chasis.follower.setPose(start)
